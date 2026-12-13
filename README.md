@@ -7,7 +7,7 @@ Ini adaptasi dari [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-w
 ## Pasang
 
 ```bash
-git clone https://github.com/<akun-anda>/avoid-ai-writing-id ~/.claude/skills/avoid-ai-writing-id
+git clone https://github.com/ugijugil/avoid-ai-writing-id ~/.claude/skills/avoid-ai-writing-id
 ```
 
 Skill aktif di sesi Claude Code berikutnya. Panggil dengan `/avoid-ai-writing-id <teks>`, atau minta lewat kalimat biasa, misalnya "hilangkan gaya AI dari draf ini" atau "audit tulisan ini".
