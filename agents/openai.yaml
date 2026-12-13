@@ -1,0 +1,3 @@
+interface:
+  display_name: "Avoid AI Writing (Indonesia)"
+  short_description: "Audit dan tulis ulang teks bahasa Indonesia untuk membuang pola tulisan AI."

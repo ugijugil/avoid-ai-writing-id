@@ -2,6 +2,7 @@
 name: avoid-ai-writing-id
 description: "Audit dan tulis ulang teks berbahasa Indonesia untuk membuang pola tulisan AI (AI-isme). Pakai skill ini untuk permintaan seperti 'hilangkan gaya AI', 'bikin tulisan ini tidak terdengar seperti AI', 'audit tulisan ini', 'rapikan draf ini supaya natural', 'cek tulisan ini ada gaya AI-nya tidak', 'humanize teks Indonesia ini', 'remove AI-isms from this Indonesian text', 'make this Indonesian draft sound less like AI', atau 'audit this Bahasa Indonesia post'. Cocok untuk PRD, dokumentasi, email bisnis, notulen, surat dinas, laporan, dan unggahan LinkedIn. Mendukung mode rewrite, detect, edit (file), dan structure, profil konteks, serta profil suara. Untuk teks berbahasa Inggris, pakai skill avoid-ai-writing."
 license: MIT
+compatibility: Agen apa pun yang mendukung format SKILL.md (Claude Code, OpenAI Codex, OpenCode, Google Antigravity). Tidak butuh alat atau API eksternal.
 version: 0.1.0
 metadata:
   author: "Adaptasi bahasa Indonesia; kerangka asli oleh Conor Bronsdon"
@@ -33,7 +34,13 @@ Teks campuran: terapkan katalog ini pada prosa berbahasa Indonesia. Istilah Ingg
 
 ## Muat katalog dulu
 
-Sebelum mengaudit atau menulis ulang teks apa pun, baca [references/patterns-id.md](references/patterns-id.md) sampai habis. File itu berisi tingkatan kata, katalog pola, pengecualian, profil konteks, matriks toleransi, profil suara, mode struktur, dan contoh lengkap. Aturan dan pengecualiannya wajib dipakai, juga untuk pemeriksaan cepat.
+Sebelum mengaudit atau menulis ulang teks apa pun, baca ketiga file katalog sampai habis:
+
+1. [references/patterns-id.md](references/patterns-id.md): bagian A sampai D (format, artefak chatbot, pembuka dan penutup klise, inflasi makna dan klaim).
+2. [references/patterns-id-bahasa.md](references/patterns-id-bahasa.md): bagian E sampai G (tingkatan kata dan frasa templat, struktur kalimat, kekhasan bahasa Indonesia).
+3. [references/patterns-id-profil.md](references/patterns-id-profil.md): bagian H sampai M (kapan menulis ulang dari nol, profil konteks dan matriks toleransi, profil suara, mode struktur, contoh lengkap).
+
+Katalog dipecah supaya tiap file muat dibaca dalam satu kali pembacaan, apa pun agen yang menjalankannya. Rujukan seperti "G2" atau "F7" menunjuk ke bagian di salah satu file itu. Aturan dan pengecualiannya wajib dipakai, juga untuk pemeriksaan cepat.
 
 ## Kontrak penyuntingan
 
@@ -61,7 +68,7 @@ Bila tidak ada temuan yang dibenarkan dan tidak ada transformasi lain yang dimin
 
 `detect`: tandai saja, tanpa menulis ulang. Pemicu: "deteksi", "audit saja", "cek saja", "tandai saja", "scan", "jangan diubah", "ada pola AI apa saja di sini", "audit tulisan ini". Kata "audit" tanpa menyebut struktur tetap mode `detect`.
 
-`edit`: sunting file langsung. Pemicu: pengguna menyebut file dan meminta perbaikan di file itu ("rapikan `draf.md`", "perbaiki langsung di file ini"). Sebelum menyunting, pastikan targetnya file prosa (`.md`, `.txt`, dokumen teks). Tolak file kode sumber, konfigurasi (`.json`, `.yaml`, `.env`, `.toml`), dan data hasil generate, lalu jelaskan bahwa penulisan ulang prosa bisa merusak konten terstruktur. Edit sekecil mungkin dengan alat Edit, hanya pada bagian yang dibenarkan. Paragraf tanpa temuan tidak disentuh. Setelah itu baca ulang file dan laporkan apakah masih ada edit yang dibenarkan.
+`edit`: sunting file langsung. Pemicu: pengguna menyebut file dan meminta perbaikan di file itu ("rapikan `draf.md`", "perbaiki langsung di file ini"). Sebelum menyunting, pastikan targetnya file prosa (`.md`, `.txt`, dokumen teks). Tolak file kode sumber, konfigurasi (`.json`, `.yaml`, `.env`, `.toml`), dan data hasil generate, lalu jelaskan bahwa penulisan ulang prosa bisa merusak konten terstruktur. Edit sekecil mungkin dengan alat penyuntingan file milik agen (misalnya Edit atau apply_patch), hanya pada bagian yang dibenarkan. Paragraf tanpa temuan tidak disentuh. Setelah itu baca ulang file dan laporkan apakah masih ada edit yang dibenarkan.
 
 `structure` (opsional): audit kerangka tulisan (urutan langkah, tesis, utas, penyimpangan, rujukan kabur). Hanya melapor, tanpa skor. Pemicu hanya bila pengguna menyebut struktur, kerangka, outline, atau alur. Aturannya ada di bagian K katalog.
 
